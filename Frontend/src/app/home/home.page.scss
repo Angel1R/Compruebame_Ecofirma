@@ -1,143 +1,472 @@
-// Paleta de colores base basada en el mockup
-$blue-dark: #071a2b;
-$blue-primary: #0056b3;
+// Paleta de colores modernizada
+$blue-dark: #0a192f;      
+$blue-primary: #2563eb;   
 $white: #ffffff;
-$light-gray: #f4f5f8;
+$light-gray: #f8fafc;     
+$text-main: #334155;      
 
-ion-content {
-  --background: $white;
+ion-content { 
+  --background: #{$white}; 
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  scroll-behavior: smooth; // Permite el scroll suave de forma nativa
 }
 
-// Navbar
+// --- NAVBAR RESPONSIVO ---
 .navbar {
-  display: flex;
-  justify-content: space-between;
+  display: flex; 
+  justify-content: space-between; 
   align-items: center;
-  padding: 15px 5%;
-  background-color: $blue-dark;
-  color: $white;
+  padding: 1rem 5%; 
+  background-color: rgba($blue-dark, 0.98); 
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
 
-  .logo {
-    height: 40px;
+  .logo { 
+    height: 35px; object-fit: contain; 
+    border-radius: 7px;
   }
-
-  .nav-links a {
-    margin: 0 15px;
-    cursor: pointer;
-    font-size: 14px;
-    &:hover { color: #a0c4ff; }
+  
+  .nav-links {
+    display: none; 
+    @media (min-width: 768px) {
+      display: flex;
+      gap: 2rem;
+    }
+    a {
+      color: rgba($white, 0.8); 
+      font-weight: 500; 
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+      cursor: pointer;
+      &:hover { color: $white; }
+    }
   }
 }
 
-// Hero Section
+// --- SECCIONES GENERALES ---
 .hero-section {
-  background: linear-gradient(to right, $blue-dark, #0d3256);
-  color: $white;
-  padding: 80px 5%;
+  background: linear-gradient(135deg, $blue-dark 0%, #112240 100%);
+  color: $white; 
+  padding: clamp(3rem, 8vw, 6rem) 5%;
   
-  h1 {
-    font-size: 2.5rem;
-    font-weight: bold;
-    margin-bottom: 20px;
+  h1 { 
+    font-size: clamp(2rem, 5vw, 3.5rem); 
+    font-weight: 800; 
+    line-height: 1.2;
+    margin-bottom: 1.5rem; 
+    letter-spacing: -0.02em;
   }
+  p { 
+    font-size: clamp(1rem, 2vw, 1.15rem); 
+    color: rgba($white, 0.85);
+    margin-bottom: 2.5rem; 
+    line-height: 1.6;
+    max-width: 90%;
+  }
+  .hero-buttons { 
+    display: flex; flex-wrap: wrap; gap: 1rem;
+    ion-button { margin: 0; --border-radius: 8px; font-weight: 600; } 
+  }
+  .hero-image-placeholder {
+    width: 100%;  
+    background: linear-gradient(45deg, rgba(255,255,255,0.05), rgba(255,255,255,0.1));
+    border: 1px solid rgba(255,255,255,0.1); border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba($white, 0.5); margin-top: 2rem;
+    @media (min-width: 768px) { margin-top: 0; }
+  }
+  .hero-image{
+    width: auto;
+    height: auto;
+    border-radius: 16px;
+  }
+}
+
+.section-title {
+  text-align: center; font-size: clamp(1.75rem, 4vw, 2.5rem); 
+  font-weight: 800; color: $blue-dark; margin-bottom: 1rem;
+  &.text-white { color: $white; margin-bottom: 3rem; }
+}
+
+.section-subtitle {
+  text-align: center; color: $text-main; font-size: 1.1rem; margin-bottom: 3rem;
+}
+
+// --- SERVICIOS ---
+.services-section {
+  padding: clamp(4rem, 8vw, 6rem) 5%; background-color: $light-gray;
+  .service-card {
+    background: $white; border-radius: 16px; height: 100%;
+    text-align: center; padding: 2rem 1rem; display: flex; flex-direction: column;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    ion-icon { 
+      font-size: 42px; color: $blue-primary; margin: 0 auto 1.5rem; 
+      background: rgba($blue-primary, 0.08); padding: 1.2rem; border-radius: 14px;
+    }
+    ion-card-title { font-size: 1.2rem; font-weight: 700; color: $blue-dark; }
+    ion-card-content { color: $text-main; line-height: 1.6; margin-top: auto; }
+  }
+}
+
+/* Hover Global */
+.hover-dynamic {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1) !important;
+  }
+}
+
+// --- PORTAFOLIO ESTÁTICO (CORREGIDO) ---
+.portfolio-section {
+  padding: clamp(4rem, 8vw, 6rem) 5%; 
+  background-color: $blue-dark;
+  
+  .portfolio-card {
+    background: rgba($white, 0.03); 
+    border: 1px solid rgba($white, 0.08);
+    border-radius: 16px; overflow: hidden;
+    backdrop-filter: blur(5px); height: 100%; display: flex; flex-direction: column;
+
+    .portfolio-img { height: 200px; background-color: rgba($white, 0.05); }
+    ion-card-content { margin-top: auto; padding: 1.5rem; }
+    ion-button { margin: 0; --border-radius: 8px; font-weight: 600; }
+  }
+}
+
+// --- CONTACTO ---
+.contacto-section {
+  padding: clamp(4rem, 8vw, 6rem) 5%; background-color: $white;
+  
+  form {
+    background: $white; padding: 2.5rem; border-radius: 20px;
+    box-shadow: 0 10px 40px -10px rgba(0,0,0,0.08); border: 1px solid rgba(0,0,0,0.04);
+    
+    ion-item {
+      --background: #f8fafc; --border-radius: 12px;
+      --padding-start: 1rem; --inner-padding-end: 1rem;
+      --highlight-color-focused: #{$blue-primary};
+      margin-bottom: 1.2rem; border: 1px solid transparent; box-shadow: none;
+      
+      &.item-has-focus { border-color: rgba($blue-primary, 0.3); }
+      ion-input, ion-textarea { color: #333; font-size: 0.95rem; }
+    }
+    
+    .btn-submit {
+      margin-top: 1rem; --border-radius: 12px;
+      font-weight: 700; font-size: 1.05rem;
+      --box-shadow: 0 4px 14px 0 rgba($blue-primary, 0.3);
+    }
+  }
+}
+
+// --- NOSOTROS ---
+.nosotros-section {
+  padding: clamp(4rem, 8vw, 6rem) 5%; background-color: $light-gray;
+  
+  h2{
+    text-align: center; font-size: clamp(1.75rem, 4vw, 2.5rem); 
+    font-weight: 800; color: $blue-dark; margin-bottom: 1rem;
+    margin-bottom: 10;
+    padding-bottom: 4rem;
+  };
+
+  h3 { font-size: 1.7rem; font-weight: 800; margin-bottom: 2rem; color: $blue-dark; }
+  
+  .process-list {
+    list-style: none; padding: 0;
+    li { 
+      margin-bottom: 1.5rem; font-size: 1.05rem; color: $text-main;
+      display: flex; align-items: flex-start; gap: 1rem;
+      ion-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+      strong { color: $blue-primary; display: block; margin-bottom: 0.2rem; font-size: 1.1rem; }
+    }
+  }
+
+  .trust-card {
+    background: $white; border-radius: 16px; padding: 1.5rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid rgba(0,0,0,0.03);
+    
+    .trust-icon { font-size: 50px; text-align: center; display: block; margin: 0 auto; }
+    .trust-title { font-weight: 800; color: $blue-dark; font-size: 1.4rem; margin: 1rem 0; }
+    p { color: $text-main; line-height: 1.6; }
+  }
+}
+
+/* --- NUEVO: Franja de Elementos de Confianza (Trust Banner) --- */
+.trust-banner {
+  background-color: $white;
+  padding: 2rem 5%;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  text-align: center;
   
   p {
-    font-size: 1.1rem;
-    margin-bottom: 30px;
+    color: $text-main;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 1.5rem;
+    opacity: 0.7;
   }
 
-  .hero-buttons ion-button {
-    margin-right: 10px;
+  .logos-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: $text-main;
+      font-weight: 500;
+      font-size: 1rem;
+      
+      ion-icon {
+        font-size: 24px;
+        color: $blue-primary;
+      }
+    }
+  }
+}
+
+/* --- NUEVO: Estilos de Validación de Formulario --- */
+.error-msg {
+  color: #ef4444; // Rojo alerta suave
+  font-size: 0.85rem;
+  margin-top: 0.3rem;
+  margin-bottom: 1rem;
+  padding-left: 1rem;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- NUEVO: Footer Legal --- */
+.footer {
+  background-color: $blue-dark;
+  color: rgba($white, 0.7);
+  padding: 3rem 5% 2rem;
+  border-top: 1px solid rgba(255,255,255,0.1);
+
+  .footer-logo {
+    height: 30px;
+    margin-bottom: 1rem;
   }
 
-  .hero-image-placeholder {
-    width: 100%;
-    height: 300px;
-    background-color: rgba(255, 255, 255, 0.1);
-    border-radius: 10px;
+  .copyright {
+    font-size: 0.9rem;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: flex-start;
+    
+    @media (min-width: 768px) {
+      justify-content: flex-end;
+    }
+
+    a {
+      color: rgba($white, 0.7);
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.2s ease;
+      
+      &:hover {
+        color: $white;
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+/* --- NUEVO: Botón Flotante de WhatsApp --- */
+.whatsapp-fab {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background-color: #25D366;
+  color: $white;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 20px rgba(37, 211, 102, 0.4);
+  z-index: 1000;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  text-decoration: none;
+
+  ion-icon {
+    font-size: 32px;
+  }
+
+  &:hover {
+    transform: scale(1.1);
+  }
+}
+
+/* --- Bloque de Información Física (Contacto) --- */
+.info-contacto-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.info-box {
+  background-color: $light-gray;
+  padding: 2rem;
+  border-radius: 16px;
+  height: 100%;
+  border: 1px solid rgba(0,0,0,0.03);
+
+  h3 {
+    color: $blue-dark;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    font-size: 1.4rem;
+  }
+
+  .info-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+    color: $text-main;
+    font-size: 1.05rem;
+
+    ion-icon {
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+  }
+
+  .horarios {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    color: $text-main;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    
+    strong {
+      color: $blue-dark;
+    }
+  }
+}
+
+/* --- Botón "Ver más" sutil en tarjetas de Servicio --- */
+.service-card {
+  cursor: pointer; // Indica que es clickeable para abrir el modal
+  position: relative;
+  
+  .ver-mas-btn {
+    margin-top: 1rem;
+    color: $blue-primary;
+    font-size: 0.9rem;
+    font-weight: 600;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #ccc;
+    gap: 0.4rem;
+    opacity: 0.8;
+    transition: opacity 0.2s;
   }
-}
-
-// Títulos de sección
-.section-title {
-  text-align: center;
-  font-size: 1.8rem;
-  font-weight: bold;
-  margin-bottom: 30px;
   
-  &.text-white {
-    color: $white;
+  &:hover .ver-mas-btn {
+    opacity: 1;
   }
 }
 
-// Sección Servicios
-.services-section {
-  padding: 60px 5%;
-  background-color: $white;
+.portfolio-card {
+  cursor: pointer; // También clickeable
+}
 
-  .service-card {
-    box-shadow: none;
-    border: 1px solid #e0e0e0;
+/* --- Estilos personalizados para el Modal --- */
+.modal-content-custom {
+  --padding-top: 2rem;
+  --padding-bottom: 2rem;
+  --padding-start: 1.5rem;
+  --padding-end: 1.5rem;
+
+  .modal-icon-wrapper {
     text-align: center;
+    margin-bottom: 1.5rem;
     
     ion-icon {
-      font-size: 40px;
-      margin-top: 20px;
-    }
-    
-    ion-card-title {
-      font-size: 1.1rem;
-      font-weight: bold;
-      margin-top: 10px;
+      font-size: 60px;
+      color: $blue-primary;
+      background: rgba($blue-primary, 0.08);
+      padding: 1.5rem;
+      border-radius: 20px;
     }
   }
-}
 
-// Sección Portafolio
-.portfolio-section {
-  padding: 60px 5%;
-  background-color: #0b1a2a;
-
-  .portfolio-card {
-    background: transparent;
-    box-shadow: none;
-
-    .portfolio-img {
-      height: 180px;
-      background-color: #334;
-      border-radius: 8px 8px 0 0;
-    }
-    
-    ion-button {
-      margin: 0;
-      --border-radius: 0 0 8px 8px;
-    }
+  .project-placeholder {
+    width: 100%;
+    height: 200px;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
   }
-}
-
-// Bottom Section
-.bottom-section {
-  padding: 60px 5%;
-  background-color: $light-gray;
 
   h3 {
-    font-size: 1.2rem;
-    font-weight: bold;
-    margin-bottom: 20px;
-    border-bottom: 1px solid #ccc;
-    padding-bottom: 10px;
+    color: $blue-dark;
+    font-weight: 800;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    text-align: center;
   }
 
-  .process-list {
-    list-style: none;
-    padding: 0;
-    li {
-      margin-bottom: 15px;
-      font-size: 1rem;
+  .modal-desc {
+    color: $text-main;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .modal-features {
+    background: $light-gray;
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+
+    h4 {
+      color: $blue-dark;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      
+      li {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        margin-bottom: 0.8rem;
+        color: $text-main;
+        
+        ion-icon {
+          font-size: 20px;
+          flex-shrink: 0;
+        }
+      }
     }
   }
 }

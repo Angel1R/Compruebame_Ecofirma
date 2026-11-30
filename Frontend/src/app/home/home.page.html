@@ -1,54 +1,64 @@
-<ion-content [fullscreen]="true">
+<ion-content [fullscreen]="true" scroll-events="true">
   <!-- Navbar -->
   <div class="navbar">
-    <img src="assets/logo.png" alt="Ecofirma Logo" class="logo" />
+    <img src="assets/logo.svg" alt="Ecofirma Logo" class="logo" width="160" height="40" style="cursor: pointer;" (click)="scrollTo('inicio')"/>
     <div class="nav-links">
-      <a>Inicio</a>
-      <a>Servicios</a>
-      <a>Portafolio</a>
-      <a>Nosotros</a>
+      <a href="#inicio" (click)="scrollTo('inicio'); $event.preventDefault()">Inicio</a>
+      <a href="#servicios" (click)="scrollTo('servicios'); $event.preventDefault()">Servicios</a>
+      <a href="#portafolio" (click)="scrollTo('portafolio'); $event.preventDefault()">Portafolio</a>
+      <a href="#nosotros" (click)="scrollTo('nosotros'); $event.preventDefault()">Nosotros</a>
     </div>
-    <ion-button shape="round" color="primary">Contacto</ion-button>
+    <ion-button shape="round" color="primary" (click)="scrollTo('contacto')">
+      Contacto
+    </ion-button>
   </div>
 
-  <!-- Sección 1: Hero (Fondo Azul) -->
-  <div class="hero-section">
+  <!-- Hero Section -->
+  <div id="inicio" class="hero-section">
     <ion-grid>
       <ion-row class="ion-align-items-center">
         <ion-col size="12" size-md="6">
           <h1>Transformamos tu organización con soluciones digitales</h1>
           <p>Reemplazamos procesos basados en papel por documentos con firma digital, cumplimiento CFDI y tecnología regulatoria.</p>
           <div class="hero-buttons">
-            <ion-button color="primary">Ver proyectos</ion-button>
-            <ion-button color="success">Solicitar presupuesto</ion-button>
+            <ion-button color="primary" (click)="scrollTo('portafolio')">Ver proyectos</ion-button>
+            <ion-button color="success" (click)="scrollTo('contacto')">Solicitar presupuesto</ion-button>
           </div>
         </ion-col>
         <ion-col size="12" size-md="6" class="ion-text-center">
-          <!-- Espacio para la imagen de las computadoras del mockup -->
           <div class="hero-image-placeholder">
-            [Imagen de computadoras/oficina]
+            <img src="assets/oficina.webp" alt="Imagen de computadoras/oficina" class="hero-image" />
           </div>
         </ion-col>
       </ion-row>
     </ion-grid>
   </div>
 
-  <!-- Sección 2: Servicios (Fondo Blanco) -->
-  <div class="services-section">
+  <!-- Franja de Elementos de Confianza -->
+  <div class="trust-banner">
+    <p>Tecnología regulatoria validada por:</p>
+    <div class="logos-container">
+      <div class="trust-item"><ion-icon name="checkmark-circle-outline"></ion-icon> Certificación NOM-151</div>
+      <div class="trust-item"><ion-icon name="lock-closed-outline"></ion-icon> Encriptación AES-256</div>
+      <div class="trust-item"><ion-icon name="business-outline"></ion-icon> +50 Clientes Institucionales</div>
+      <div class="trust-item"><ion-icon name="server-outline"></ion-icon> Uptime 99.9%</div>
+    </div>
+  </div>
+
+  <!-- Servicios (Integrado con el Modal) -->
+  <div id="servicios" class="services-section">
     <h2 class="section-title">Nuestros Servicios</h2>
     <ion-grid>
       <ion-row>
-        <!-- Sintaxis moderna de Angular (@for) -->
         @for (servicio of servicios; track servicio.title) {
-          <ion-col size="12" size-md="3">
-            <ion-card class="service-card">
+          <ion-col size="12" size-md="6" size-lg="3">
+            <ion-card class="service-card hover-dynamic" (click)="abrirDetalleServicio(servicio)">
               <ion-card-header>
                 <ion-icon [name]="servicio.icon" color="primary"></ion-icon>
                 <ion-card-title>{{ servicio.title }}</ion-card-title>
               </ion-card-header>
-              <ion-card-content>
-                {{ servicio.desc }}
-              </ion-card-content>
+              <ion-card-content>{{ servicio.desc }}</ion-card-content>
+              <div class="ver-mas-btn">Ver detalle <ion-icon name="arrow-forward-outline"></ion-icon></div>
             </ion-card>
           </ion-col>
         }
@@ -56,78 +66,217 @@
     </ion-grid>
   </div>
 
-  <!-- Sección 3: Portafolio (Fondo Azul Oscuro) -->
-  <div class="portfolio-section">
+  <!-- Portafolio Estático (Integrado con Modal) -->
+  <div id="portafolio" class="portfolio-section">
     <h2 class="section-title text-white">Nuestros Proyectos Destacados</h2>
     <ion-grid>
-      <ion-row>
-        <ion-col size="12" size-md="4">
-          <ion-card class="portfolio-card">
-            <div class="portfolio-img bg-gray"></div>
-            <ion-button expand="full" color="primary">Sector Salud</ion-button>
-          </ion-card>
-        </ion-col>
-        <ion-col size="12" size-md="4">
-          <ion-card class="portfolio-card">
-            <div class="portfolio-img bg-gray"></div>
-            <ion-button expand="full" color="success">Sector Justicia</ion-button>
-          </ion-card>
-        </ion-col>
-        <ion-col size="12" size-md="4">
-          <ion-card class="portfolio-card">
-            <div class="portfolio-img bg-gray"></div>
-            <ion-button expand="full" color="primary">Gobierno Digital</ion-button>
-          </ion-card>
-        </ion-col>
+      <ion-row class="ion-justify-content-center">
+        @for (proyecto of proyectosDestacados; track proyecto.titulo) {
+          <ion-col size="12" size-md="4">
+            <ion-card class="portfolio-card hover-dynamic" (click)="abrirDetalleProyecto(proyecto)">
+              <div class="portfolio-img bg-gray"></div>
+              <ion-card-content class="ion-text-center">
+                <ion-button expand="block" [color]="proyecto.color">{{ proyecto.titulo }}</ion-button>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        }
       </ion-row>
     </ion-grid>
   </div>
-
-  <!-- Sección 4: Bottom (Proceso, Testimonios y Contacto) -->
-  <div class="bottom-section">
+  
+  <!-- Nosotros -->
+  <div id="nosotros" class="nosotros-section">
+    <h2 class="section-title">Sobre Nosotros</h2>
     <ion-grid>
       <ion-row>
-        <ion-col size="12" size-md="4">
+        <ion-col size="12" size-md="6">
           <h3>Nuestro Proceso</h3>
           <ul class="process-list">
-            <li><strong>1. Consulta:</strong> Análisis de necesidades.</li>
-            <li><strong>2. Planificación:</strong> Estrategia regulatoria.</li>
-            <li><strong>3. Desarrollo:</strong> Implementación y pruebas.</li>
+            <li>
+              <ion-icon name="search-outline" color="primary"></ion-icon>
+              <div><strong>1. Consulta:</strong> Análisis de necesidades operativas y fiscales.</div>
+            </li>
+            <li>
+              <ion-icon name="cog-outline" color="primary"></ion-icon>
+              <div><strong>2. Planificación:</strong> Diseño de la estrategia regulatoria y tecnológica.</div>
+            </li>
+            <li>
+              <ion-icon name="rocket-outline" color="primary"></ion-icon>
+              <div><strong>3. Desarrollo:</strong> Implementación, integración y validación en producción.</div>
+            </li>
           </ul>
         </ion-col>
         
-        <ion-col size="12" size-md="4">
-          <h3>Por qué Compruebame</h3>
-          <ion-card>
-            <ion-card-content>
-              "Nos respaldan más de 16 años de experiencia apoyando a contribuyentes e instituciones a cumplir de forma práctica, eficiente y segura."
+        <ion-col size="12" size-md="6">
+          <h3>Por qué elegir Compruebame</h3>
+          <ion-card class="trust-card hover-dynamic">
+            <ion-card-header>
+              <ion-icon name="shield-checkmark" color="success" class="trust-icon"></ion-icon>
+            </ion-card-header>
+            <ion-card-content class="ion-text-center">
+              <h2 class="trust-title">+16 Años de Experiencia</h2>
+              <p>Nos respalda una sólida trayectoria apoyando a contribuyentes e instituciones públicas y privadas a cumplir con normativas de forma práctica, eficiente y segura.</p>
             </ion-card-content>
           </ion-card>
-        </ion-col>
-
-        <ion-col size="12" size-md="4">
-          <h3>Contáctanos</h3>
-          <ion-item>
-            <ion-input label="Nombre" labelPlacement="floating"></ion-input>
-          </ion-item>
-          <ion-row>
-            <ion-col size="6">
-              <ion-item>
-                <ion-input label="Correo" labelPlacement="floating"></ion-input>
-              </ion-item>
-            </ion-col>
-            <ion-col size="6">
-              <ion-item>
-                <ion-input label="Teléfono" labelPlacement="floating"></ion-input>
-              </ion-item>
-            </ion-col>
-          </ion-row>
-          <ion-item>
-            <ion-textarea label="Mensaje" labelPlacement="floating"></ion-textarea>
-          </ion-item>
-          <ion-button expand="block" color="primary" class="ion-margin-top">Enviar</ion-button>
         </ion-col>
       </ion-row>
     </ion-grid>
   </div>
+  
+  <!-- Contacto -->
+  <div id="contacto" class="contacto-section">
+    <h2 class="section-title">Contáctanos</h2>
+    <p class="section-subtitle">Déjanos tus datos y un especialista se comunicará contigo.</p>
+    
+    <ion-grid>
+      <ion-row class="ion-justify-content-center">
+        <!-- Bloque de Ubicación Física Oficial -->
+        <ion-col size="12" size-md="4" class="info-contacto-col">
+          <div class="info-box">
+            <h3>Oficinas Principales</h3>
+            <div class="info-item">
+              <ion-icon name="location-outline" color="primary"></ion-icon> 
+              <span>Roble Castaño 126, Fracc. Hacienda El Cóbano, Aguascalientes, Ags.</span>
+            </div>
+            <div class="info-item">
+              <ion-icon name="mail-outline" color="primary"></ion-icon> 
+              <span>ventas@compruebame.com</span>
+            </div>
+            <div class="info-item">
+              <ion-icon name="call-outline" color="primary"></ion-icon> 
+              <span>+52 449 908 3754</span>
+            </div>
+            <div class="horarios">
+              <strong>Horario de atención:</strong><br>
+              Lunes a Viernes: 9:00 AM - 6:00 PM
+            </div>
+          </div>
+        </ion-col>
+
+        <!-- Formulario -->
+        <ion-col size="12" size-md="8">
+          <form [formGroup]="contactoForm" (ngSubmit)="enviarFormulario()">
+            <ion-item>
+              <ion-input formControlName="nombre" label="Nombre" labelPlacement="floating"></ion-input>
+            </ion-item>
+            @if (contactoForm.get('nombre')?.touched && contactoForm.get('nombre')?.invalid) {
+              <div class="error-msg">El nombre debe tener al menos 3 caracteres.</div>
+            }
+
+            <ion-row class="ion-no-padding">
+              <ion-col size="12" size-md="6" class="ion-no-padding ion-padding-md-end">
+                <ion-item>
+                  <ion-input formControlName="correo" type="email" label="Correo" labelPlacement="floating"></ion-input>
+                </ion-item>
+                @if (contactoForm.get('correo')?.touched && contactoForm.get('correo')?.invalid) {
+                  <div class="error-msg">Ingresa un correo válido.</div>
+                }
+              </ion-col>
+              
+              <ion-col size="12" size-md="6" class="ion-no-padding">
+                <ion-item>
+                  <ion-input formControlName="telefono" type="tel" label="Teléfono (10 dígitos)" labelPlacement="floating" maxlength="10"></ion-input>
+                </ion-item>
+                @if (contactoForm.get('telefono')?.touched && contactoForm.get('telefono')?.invalid) {
+                  <div class="error-msg">El teléfono debe ser de 10 dígitos.</div>
+                }
+              </ion-col>
+            </ion-row>
+
+            <ion-item>
+              <ion-textarea formControlName="mensaje" label="Mensaje" labelPlacement="floating" rows="4"></ion-textarea>
+            </ion-item>
+            @if (contactoForm.get('mensaje')?.touched && contactoForm.get('mensaje')?.invalid) {
+              <div class="error-msg">Escribe un mensaje de al menos 10 caracteres.</div>
+            }
+            
+            <ion-button 
+              type="submit" 
+              [disabled]="contactoForm.invalid || enviando" 
+              expand="block" 
+              color="primary" 
+              class="ion-margin-top btn-submit">
+              @if (enviando) {
+                <ion-spinner name="crescent"></ion-spinner>
+              } @else {
+                Enviar Mensaje
+              }
+            </ion-button>
+          </form>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+  
+  <!-- Footer Legal Funcional -->
+  <div class="footer">
+    <ion-grid>
+      <ion-row class="ion-align-items-center">
+        <ion-col size="12" size-md="4" class="ion-text-left">
+          <img src="assets/logo.svg" alt="Ecofirma Logo" class="footer-logo" width="140" height="35"/>
+          <p class="copyright">© 2026 Compruebame Ecofirma. Todos los derechos reservados.</p>
+        </ion-col>
+        <ion-col size="12" size-md="8" class="footer-links">
+          <a href="#privacidad" (click)="abrirLegal('privacidad'); $event.preventDefault()">Aviso de Privacidad</a>
+          <a href="#terminos" (click)="abrirLegal('terminos'); $event.preventDefault()">Términos y Condiciones</a>
+          <a href="#seguridad" (click)="abrirLegal('seguridad'); $event.preventDefault()">Políticas de Seguridad</a>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <!-- Botón Flotante de WhatsApp Oficial -->
+  <a href="https://wa.me/524499083754" target="_blank" rel="noopener noreferrer" class="whatsapp-fab" aria-label="Contactar por WhatsApp">
+    <ion-icon name="logo-whatsapp"></ion-icon>
+  </a>
+
+  <!-- Modal Dinámico (Servicios, Proyectos y Avisos Legales) -->
+  <ion-modal [isOpen]="itemSeleccionado !== null" (didDismiss)="cerrarModal()">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar color="primary">
+          <ion-title>{{ itemSeleccionado?.title || itemSeleccionado?.titulo || itemSeleccionado?.legalTitle }}</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="cerrarModal()">Cerrar</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding modal-content-custom">
+        @if (itemSeleccionado?.desc) {
+          <div class="modal-icon-wrapper">
+            <ion-icon [name]="itemSeleccionado.icon" color="primary"></ion-icon>
+          </div>
+          <h3>Descripción del Servicio</h3>
+          <p class="modal-desc">{{ itemSeleccionado.desc }}</p>
+          <p class="modal-desc"><strong>Modalidad comercial:</strong> {{ itemSeleccionado.modalidad }}</p>
+          <div class="modal-features">
+            <h4>Características Principales:</h4>
+            <ul>
+              <li><ion-icon name="checkmark-outline" color="success"></ion-icon> Cumplimiento normativo vigente.</li>
+              <li><ion-icon name="checkmark-outline" color="success"></ion-icon> Integración vía API REST.</li>
+              <li><ion-icon name="checkmark-outline" color="success"></ion-icon> Soporte técnico especializado.</li>
+            </ul>
+          </div>
+        }
+
+        @if (itemSeleccionado?.color) {
+          <div class="project-placeholder bg-gray"></div>
+          <h3>Caso de Éxito: {{ itemSeleccionado.titulo }}</h3>
+          <p class="modal-desc">Implementación exitosa de soluciones digitales para modernizar procesos en el <strong>{{ itemSeleccionado.titulo }}</strong>, logrando una reducción del 80% en uso de papel.</p>
+        }
+
+        @if (itemSeleccionado?.legalBody) {
+          <h3>{{ itemSeleccionado.legalTitle }}</h3>
+          <p class="modal-desc">{{ itemSeleccionado.legalBody }}</p>
+        }
+
+        @if (!itemSeleccionado?.legalBody) {
+          <ion-button expand="block" color="success" class="ion-margin-top" (click)="solicitarDesdeModal()">
+            Solicitar más información
+          </ion-button>
+        }
+      </ion-content>
+    </ng-template>
+  </ion-modal>
 </ion-content>

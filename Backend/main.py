@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 
 from fastapi import FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field
 from pymongo import MongoClient
 from pymongo.errors import PyMongoError
 
@@ -70,6 +70,8 @@ app.add_middleware(
 # MODELO DE DATOS CON VALIDACIÓN ESTRICUTA (PYDANTIC V2)
 # --------------------------------------------------------------------------
 class ContactoSchema(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
     nombre: str = Field(min_length=3, max_length=100)
     correo: EmailStr
     telefono: str = Field(pattern=r"^[0-9]{10}$")
